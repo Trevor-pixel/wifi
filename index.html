@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIGH GRADE Hotspot | Fast WiFi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="brand">HIGH GRADE</div>
+        <div class="login-check">
+            Already Paid? <a href="check_status.php">Click Here</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h1>CHECK OUR PRICING</h1>
+            <p>Select a bundle and pay via M-Pesa to get connected instantly.</p>
+        </section>
+
+        <div class="pricing-grid">
+            <div class="card">
+                <div class="badge green">DAILY BASIC</div>
+                <div class="price-container">
+                    <span class="currency">ksh</span>
+                    <span class="amount">34</span>
+                </div>
+                <p class="validity">24 Hrs Limited</p>
+                <button class="btn-pay" onclick="pay('34', '1 day')">Click Here To Connect</button>
+            </div>
+
+            <div class="card">
+                <div class="badge green">DAILY LOW</div>
+                <div class="price-container">
+                    <span class="currency">ksh</span>
+                    <span class="amount">29</span>
+                </div>
+                <p class="validity">24 Hrs Limited</p>
+                <button class="btn-pay" onclick="pay('29', '1 day')">Click Here To Connect</button>
+            </div>
+
+            <div class="card">
+                <div class="badge dark">5 HOURS</div>
+                <div class="price-container">
+                    <span class="currency">ksh</span>
+                    <span class="amount">15</span>
+                </div>
+                <p class="validity">5 Hrs Limited</p>
+                <button class="btn-pay" onclick="pay('15', '5 hours')">Click Here To Connect</button>
+            </div>
+
+            <div class="card">
+                <div class="badge dark">8 HOURS</div>
+                <div class="price-container">
+                    <span class="currency">ksh</span>
+                    <span class="amount">20</span>
+                </div>
+                <p class="validity">8 Hrs Limited</p>
+                <button class="btn-pay" onclick="pay('20', '8 hours')">Click Here To Connect</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+       function pay(amount, duration) {
+    let phone = prompt("Enter M-Pesa Number:");
+    if (!phone) return;
+    
+    // Show a small loader or just redirect
+    fetch('stk_initiate.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `phone=${phone}&amount=${amount}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.ResponseCode == "0") {
+            // Redirect to the creative processing page
+            window.location.href = `processing.php?phone=${phone}`;
+        } else {
+            alert("M-Pesa Service is currently busy. Try again.");
+        }
+    });
+}
+    </script>
+   </div>
+    <footer class="footer-contacts">
+    <div class="contact-section">
+        <h3>Need Help?</h3>
+        <p>If you experience any issues with your connection or payment:</p>
+        
+        <div class="contact-links">
+            <a href="tel:+254115763265" class="contact-item">
+                <span>📞</span> Call: 0115763265
+            </a>
+            <a href="https://wa.me/254115763265" class="contact-item">
+                <span>💬</span> WhatsApp Support
+            </a>
+        </div>
+    </div>
+
+    <div class="social-section">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+            <a href="#" class="soc-icon">Facebook</a>
+            <a href="#" class="soc-icon">Instagram</a>
+            <a href="#" class="soc-icon">Twitter</a>
+        </div>
+    </div>
+    <div class="copyright">
+        &copy; 2026 HIGH GRADE Hotspot. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* Color Variables */
+:root {
+    --primary-green: #2ecc71;
+    --dark-green: #004d40;
+    --primary-green: #2ecc71;
+    --bg-gray: #f4f7f6;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Navigation */
+.top-bar {
+    background-color: var(--dark-green);
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.login-check a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Main Layout */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.intro h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* Pricing Grid */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* Cards */
+.card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.badge.green { background-color: var(--primary-green); }
+.badge.dark { background-color: var(--text-dark); }
+
+.price-container {
+    margin: 10px 0;
+}
+
+.currency {
+    font-size: 1.2rem;
+    font-weight: bold;
+    vertical-align: top;
+    color: var(--primary-green);
+}
+
+.amount {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--primary-green);
+}
+
+.validity {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.btn-pay {
+    width: 100%;
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.btn-pay:hover {
+    background-color: #27ae60;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footer-contacts {
+    margin-top: 50px;
+    padding: 30px 20px;
+    background: #e0f2f1; /* Light mint green */
+    border-top: 3px solid var(--primary-green);
+}
+
+.contact-section h3, .social-section h3 {
+    color: var(--dark-green);
+    margin-bottom: 15px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.social-icons {
+    margin-top: 10px;
+}
+
+.soc-icon {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+.copyright {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #888;
+}
